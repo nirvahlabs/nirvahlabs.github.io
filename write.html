@@ -372,7 +372,7 @@ const OUTLINE = {
   EM: 'Subject: \n\nDear ,\n\n\n\nRegards,\nName: \nDesignation and branch: ',
   FA: 'FOR:\n1. \n2. \n\nAGAINST:\n1. \n2. ',
   SIT: 'Facts: \nIssue: \nRule: \nAction:\n(a) \n(b) \n(c) ',
-  RAT: '1. \n2. \n3. ',
+  RAT: 'Purpose: \nRule: \nRisk: \nBenefit: \nConclusion (optional): ',   // 11 Dec 2026, the publisher's order
   ESSAY: 'Introduction: \n\nFirst idea: \n\nSecond idea: \n\nThird idea: \n\nWay forward: '
 };
 const FMT = {
@@ -380,6 +380,7 @@ const FMT = {
     ['subject', /\bsub(ject)?\s*[:\-]\s*\S/i], ['Dear Sir/Madam', /\b(dear|respected)\s+(sir|madam)/i], ['numbered points', /^\s*(\d+[.)]|\(?[a-e]\))\s*\S/im], ['closing', /yours\s+(faithfully|sincerely|truly)/i]],
   EM: [['subject', /\bsub(ject)?\s*[:\-]\s*\S/i], ['greeting', /^\s*(dear|respected|hello|hi)\b/im], ['sign-off', /\b(regards|thanks|thank you|yours sincerely)\b/i], ['designation', /\b(manager|officer|head|branch|desig)/i]],
   FA: [['FOR', /\bfor\s*[:\-]\s*\S|\bin favour\b/i], ['AGAINST', /\bagainst\s*[:\-]\s*\S/i]],
+  RAT: [['purpose', /\bpurpose\s*:\s*\S|\b(to ensure|so that|in order to|aims? to)\b/i], ['rule', /\brule\s*:\s*\S|\b(rbi|act|section|guideline|direction|circular|code)\b/i], ['risk', /\brisk\s*:\s*\S|\b(risk|fraud|loss|misuse|default)\b/i], ['benefit', /\bbenefit\s*:\s*\S|\b(benefit|protects?|transparen\w*|helps?)\b/i]],
   SIT: [['a rule or law', /\b(rbi|act|section|rule|guideline|direction|policy|code)\b/i], ['lettered steps', /^\s*\(?[a-e][.)]\s*\S/im]]
 };
 function fmt(i) {
