@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Desktop Exam Hall · Unnati Promotion Prep</title>
+<meta name="description" content="Take your Unnati objective test on a computer, the way the online promotion exam is taken: question palette, mark for review and the exam clock. Then see your score and explanations in the Unnati app.">
+<link rel="canonical" href="https://unnatiprep.in/test.html">
+<meta name="robots" content="noindex">
+<style>
+:root{--ink:#10233f;--mut:#5a6b85;--pri:#1a56a8;--deep:#0b2550;--line:#dfe6f0;--bg:#f4f7fb;--ok:#2f8a57;--warn:#b86e0b;--bad:#b3261e;--rev:#6b3fb0}
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI","Nirmala UI",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
+header{background:linear-gradient(135deg,var(--deep),var(--pri) 60%,#2f7fd0);color:#fff;padding:22px 20px}
+header .in,main{max-width:1100px;margin:0 auto}header h1{margin:0;font-size:1.55rem}.brand{display:inline-flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:800;letter-spacing:.02em;margin-bottom:12px}.brand small{display:block;font-weight:400;font-size:.78rem;opacity:.85;letter-spacing:0}.mark{width:34px;height:34px;border-radius:9px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);display:grid;place-items:center;flex:none}header p{margin:4px 0 0;opacity:.9}
+main{padding:18px 16px 60px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:0 0 14px}
+h2{font-size:1.15rem;margin:4px 0 10px;color:var(--pri)}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--pri);background:var(--pri);color:#fff;padding:10px 16px;font-weight:600}
+button.ghost{background:#fff;color:var(--pri)}button:disabled{opacity:.5;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+textarea{width:100%;min-height:130px;font-family:Consolas,monospace;font-size:.85rem;padding:10px 12px;border:1px solid #c8d3e3;border-radius:10px;resize:vertical;background:#f9fbfe}
+.note{color:var(--mut);font-size:.9rem}.err{color:var(--bad);font-weight:600}.steps{padding-left:20px}.steps li{margin:6px 0}
+table{border-collapse:collapse;width:100%;margin:8px 0}th,td{border:1px solid var(--line);padding:6px 10px;text-align:left}th{background:#eef4fd}td.n,th.n{text-align:right}
+.bar{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:8px 16px;display:none}
+.bar .in{max-width:1100px;margin:0 auto;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.clock{font-variant-numeric:tabular-nums;font-size:1.35rem;font-weight:700}.clock.low{color:var(--bad)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}.tabs button{background:#fff;color:var(--ink);border:1px solid var(--line);padding:6px 12px;font-weight:600}
+.tabs button[aria-selected=true]{background:var(--pri);color:#fff;border-color:var(--pri)}.tabs small{font-weight:400;opacity:.8;margin-left:4px}
+.exam{display:grid;grid-template-columns:1fr 300px;gap:14px;align-items:start}@media(max-width:820px){.exam{grid-template-columns:1fr}}
+.qh{display:flex;justify-content:space-between;color:var(--mut);font-size:.9rem;margin-bottom:6px}
+.qt{font-size:1.08rem;margin:6px 0 12px;white-space:pre-wrap}
+.tbl table{font-size:.92rem}
+.opts{display:grid;gap:8px}.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;background:#fff;color:var(--ink);border:2px solid var(--line);font-weight:400;padding:10px 12px}
+.opt:hover{border-color:#9cc0ef}.opt.sel{border-color:var(--pri);background:#eef4fd}.opt .k{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid #9aaac2;display:grid;place-items:center;font-weight:700;font-size:.8rem}
+.opt.sel .k{background:var(--pri);border-color:var(--pri);color:#fff}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.acts .sp{flex:1}
+.pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:6px;margin:8px 0}
+.pk{padding:0;height:36px;font-size:.85rem;border-radius:8px;background:#fff;color:var(--ink);border:1px solid #c8d3e3;font-weight:600}
+.pk.na{background:#fde8e6;border-color:var(--bad);color:var(--bad)}.pk.ans{background:#e5f4ea;border-color:var(--ok);color:var(--ok)}
+.pk.rev{background:#efe7fa;border-color:var(--rev);color:var(--rev);border-radius:50%}.pk.ansrev{background:var(--rev);border-color:var(--rev);color:#fff;border-radius:50%;box-shadow:inset 0 -4px 0 var(--ok)}
+.pk.cur{outline:3px solid #9cc0ef;outline-offset:1px}
+.legend{display:grid;gap:4px;font-size:.8rem;color:var(--mut)}.legend span{display:flex;gap:6px;align-items:center}.legend i{display:inline-block;width:16px;height:16px;border:1px solid #c8d3e3;border-radius:4px}
+.legend i.na{background:#fde8e6;border-color:var(--bad)}.legend i.ans{background:#e5f4ea;border-color:var(--ok)}.legend i.rev{background:#efe7fa;border-color:var(--rev);border-radius:50%}.legend i.ansrev{background:var(--rev);border-radius:50%}
+.out{min-height:170px}.done{border-color:var(--ok);background:#f1faf4}
+footer{max-width:1100px;margin:0 auto;padding:0 16px 30px;color:var(--mut);font-size:.82rem}a{color:var(--pri)}
+.cand{display:flex;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:10px}.cand .ph{width:46px;height:52px;border-radius:6px;background:#e9eef6;display:grid;place-items:center;color:#8a9ab3;flex:none}.cand small{display:block;color:var(--mut)}
+.ov{position:fixed;inset:0;background:rgba(10,25,50,.55);z-index:20;display:flex;align-items:flex-start;justify-content:center;padding:40px 16px;overflow:auto}.ov .card{max-width:900px;width:100%}
+.warn{position:fixed;left:50%;top:70px;transform:translateX(-50%);background:var(--bad);color:#fff;padding:10px 18px;border-radius:10px;font-weight:700;z-index:15;box-shadow:0 6px 20px rgba(0,0,0,.2)}
+.bar .tool{background:#fff;color:var(--pri);padding:6px 12px;font-size:.88rem}
+.qp{border-bottom:1px solid var(--line);padding:10px 0}.qp .qt{font-size:.98rem;margin:4px 0}.qp ol{margin:4px 0 0 18px;padding:0;color:var(--mut);font-size:.92rem}
+body.hall header{display:none}
+.keys{font-size:.8rem;color:var(--mut);margin-top:10px}kbd{border:1px solid #c8d3e3;border-bottom-width:2px;border-radius:4px;padding:0 5px;font-size:.78rem;background:#fff}
+</style></head><body>
+<header><div class="in"><a class="brand" href="https://unnatiprep.in/"><span class="mark"><svg width="18" height="18" viewBox="0 0 108 108" aria-hidden="true"><path fill="#fff" d="M26,78h16v-14h-16zM46,78h16v-26h-16zM66,78h16v-40h-16z"/><path fill="#F2A12B" d="M74,22l3.5,7.1 7.8,1.1 -5.6,5.5 1.3,7.8 -7,-3.7 -7,3.7 1.3,-7.8 -5.6,-5.5 7.8,-1.1z"/></svg></span><span>Unnati Promotion Prep<small>Bank promotion exam app</small></span></a><h1>Desktop Exam Hall</h1><p>Take your Unnati Promotion Prep objective test on a computer, the way the online exam is taken. Then see your score and explanations in the Unnati Promotion Prep app.</p></div></header>
+<div class="bar" id="bar"><div class="in"><b id="ttl"></b><span style="flex:1"></span><button class="tool" id="bIns">Instructions</button><button class="tool" id="bQp">Question Paper</button><button class="tool" id="bFs">Full screen</button><span class="note">Time left</span><span class="clock" id="clock">--:--</span><button id="subTop" class="ghost">Submit test</button></div></div>
+<main id="m"></main>
+<footer>Unnati Promotion Prep is an independent study app, not linked to any bank or exam body. This page keeps your answers only in this browser, until you finish. It sends nothing anywhere: you copy the result yourself.</footer>
+<script>
+'use strict';
+const SAMPLE = {"v":1,"id":"MD50","ex":"s3","app":"MMGS-II to MMGS-III","t":"Free sample: the Must-do 50","m":36,"s":{"S1":"Deposit / liability products","S2":"Advances / asset products","S3":"Digital channels and payments","S4":"Systems, procedures and HR","S5":"Forex and treasury","S6":"Government business, cross-selling, inclusion","S7":"Laws relevant to banking","S8":"Macro-economy and awareness","S9":"Pre/post sanction and NPA management","S10":"Supervisory role and responsibilities"},"q":[["S1","In SBI's Special Term Deposit (STDR), the minimum period of deposit and the cash-payment rule are:",["7 days; above ₹50,000 not paid in cash","6 months; ₹20,000 and above not paid in cash","1 year; no cash payment above ₹10,000","6 months; above ₹2 lakh not paid in cash","3 months; above ₹1 lakh not paid in cash"],""],["S1","Under simultaneous nomination for a deposit account, which is correct?",["Up to two nominees, in equal shares only","Up to four, shares in % covering the whole","Any number of nominees, any shares","The first nominee gets 100%, others nil","Up to four, shares may cover part only"],""],["S1","Under RBI's KYC Directions, a bank must not pay cheques, drafts, pay orders or banker's cheques presented after ____ from their date, and may collect account-payee cheques up to ____ for customers who are co-operative credit societies.",["3 months; ₹50,000","6 months; ₹50,000","3 months; ₹1 lakh","1 month; ₹25,000","3 months; ₹2 lakh"],""],["S1","When a bank is put under a direction/order under the Banking Regulation Act that restricts depositors' access to their money, DICGC must normally pay depositors up to the insured limit within:",["60 days","30 days","45 days","90 days","180 days"],""],["S1","Which SBI current account variant offers free cash deposit of 12 times the previous month's MAB, up to ₹1,500 lakh a month?",["Diamond","Platinum","Palladium","Rhodium","Gold"],""],["S1","SBI groups its current accounts into regular, premium and value-based (special-purpose) accounts. Which of these is a PREMIUM variant, not a value-based account?",["Shubharambh Startup Current Account","No Lien Current Account","Diamond Current Account","RERA Current Account","Escrow Current Account"],""],["S2","Under RBI's current Priority Sector Lending Directions, 2025, bank loans to startups qualify under the MSME category (if the startup meets the MSME definition) up to:",["₹10 crore","₹25 crore","₹50 crore","₹100 crore","Any amount"],""],["S2","From 1 April 2025 CGTMSE raised the maximum guarantee coverage per borrower to ____, with an annual fee of ____ for loans up to ₹10 lakh.",["₹5 crore; 0.75%","₹10 crore; 0.37%","₹10 crore; 0.55%","₹7.5 crore; 0.37%","₹20 crore; 0.25%"],""],["S2","Under the MSME classification revised with effect from 1 April 2025, a micro enterprise has investment and turnover not exceeding:",["₹1 crore and ₹5 crore","₹2.5 crore and ₹10 crore","₹2 crore and ₹10 crore","₹5 crore and ₹25 crore","₹10 crore and ₹50 crore"],""],["S3","A savings account holder (not BSBD) reports an unauthorised internet-banking debit on the 6th working day after receiving the bank's alert. The fraud arose from a third-party breach, with no fault of the bank or the customer. The customer's maximum liability is:",["Zero","₹5,000","₹10,000","₹25,000","₹15,000"],""],["S3","An SBI FASTag issued as a Small PPI with cash-loading facility can hold a balance of at most ____, with total loading in a financial year capped at ____.",["₹10,000; ₹1,20,000","₹2,000; ₹24,000","₹10,000; ₹2,00,000","₹50,000; ₹6,00,000","₹1 lakh; ₹12 lakh"],""],["S3","Through UPI QR Cash (Interoperable Cardless Cash Withdrawal) at SBI ATMs, the daily limit is:",["₹2,000 in 1 transaction","₹10,000 in at most 2 transactions","₹20,000 in at most 4 transactions","₹4,000 in at most 2 transactions","₹5,000 in 1 transaction"],""],["S4","Under RB-IOS 2026, the RBI Ombudsman can award compensation of up to ____ for consequential loss, and up to ____ for the complainant's time, expenses, harassment and mental anguish.",["₹20 lakh; ₹1 lakh","₹30 lakh; ₹3 lakh","₹25 lakh; ₹2 lakh","₹50 lakh; ₹5 lakh","₹30 lakh; ₹1 lakh"],""],["S4","Under RBI's Internal Ombudsman Directions, 2026, a bank's Internal Ombudsman must be of rank equivalent to ____ with at least ____ of relevant experience.",["AGM; 5 years","General Manager; 7 years","Chief General Manager; 10 years","DGM; 5 years","Executive Director; 15 years"],""],["S4","A Cash Transaction Report (CTR) is filed with FIU-IND for cash transactions above ____ (or a series of integrally connected cash transactions above this amount within a month), by the ____ of the following month.",["₹5 lakh; 7th","₹10 lakh; 15th","₹10 lakh; 7th","₹20 lakh; 15th","₹5 lakh; 15th"],""],["S4","Under SBI's cheque collection policy, branches afford immediate credit of outstation cheques of other banks, for satisfactorily conducted accounts, up to and including:",["₹10,000","₹15,000","₹25,000","₹30,000","₹50,000"],""],["S4","Under RBI's Master Direction on exchange of notes, a person may exchange soiled notes over the counter, free of charge, up to:",["10 pieces or ₹2,000 a day","20 pieces, up to ₹5,000 a day","50 pieces or ₹10,000 a day","20 pieces, with no value limit","100 pieces a week, any value"],""],["S4","Counterfeit notes of ₹100 and above found in a currency chest's balance during an RBI inspection attract:",["Recovery of the notional value, no penalty","200% penalty plus recovery of the notional value","50% penalty plus recovery of the notional value","100% penalty plus recovery of the notional value","No penalty if the chest reports it first"],""],["S5","The Foreign Exchange Risk Reserve (FERR) introduced by RBI in October 2026 requires dealers to keep with RBI, in cash:",["10% of the notional of every forex deal","20% of INR derivative notional above $2 mn","5% of all export proceeds received","20% of NRI deposits above $2 million","15% of FCNR(B) inflows above $2 mn"],""],["S5","A resident customer sells foreign currency notes to a bank and asks to be paid in cash rupees. Cash may be paid only up to:",["USD 500 or its equivalent per transaction","USD 1,000 or its equivalent per transaction","USD 3,000 or its equivalent per transaction","USD 5,000 or its equivalent per transaction","₹50,000 per transaction"],""],["S5","A resident Indian leaving India by air (not going to Pakistan or Bangladesh) may carry Indian currency notes up to:",["₹10,000","₹25,000","₹50,000","₹1,00,000","₹2,50,000"],""],["S5","The ceiling for foreign investment in a private sector bank in India is:",["74%, entirely under the automatic route","26%, under the Government route","49%, entirely under the automatic route","74% (49% automatic, rest Government route)","100%, under the automatic route"],""],["S5","A foreign tourist sells US dollars at a bank branch and wants the rupees in cash. The cash payment may go up to:",["USD 1,000 or its equivalent per transaction","USD 2,000 or its equivalent per transaction","USD 3,000 or its equivalent per transaction","USD 10,000 or its equivalent per transaction","No limit, if the passport is seen"],""],["S5","Under SBI's \"Fxout\" platform, a resident individual sending money abroad through Internet Banking may remit up to ____ per transaction / per day, within the overall LRS limit of ____ per financial year.",["USD 25,000; USD 2,50,000","USD 40,000; USD 2,50,000","USD 50,000; USD 1,00,000","USD 2,50,000; USD 2,50,000","USD 40,000; USD 1 million"],""],["S5","As of October 2026, an exporter of goods must realise and repatriate the full export value within ____ from the date of shipment.",["6 months","9 months","12 months","15 months","18 months"],""],["S6","Under the Sovereign Gold Bond scheme, the annual purchase limit per fiscal year for an individual and for a trust are:",["1 kg and 10 kg","4 kg and 20 kg","4 kg and 4 kg","2 kg and 20 kg","500 g and 4 kg"],""],["S6","Under SBI's Short Term Bank Deposit (Revamped Gold Deposit Scheme), the minimum gold deposit and the tenure are:",["1 gram; 1 to 5 years","10 grams; 1 to 3 years","30 grams; 5 to 7 years","10 grams; 12 to 15 years","100 grams; 1 year only"],""],["S6","Under PM SVANidhi (as extended), the lending period for street vendors has been extended up to:",["31 March 2026","31 December 2027","31 March 2030","31 March 2033","31 March 2035"],""],["S7","Under Section 12 of the IBC, the corporate insolvency resolution process must be completed within ____, extendable once by up to ____.",["90 days; 30 days","180 days; 90 days","270 days; 90 days","330 days; 60 days","180 days; 180 days"],""],["S7","Under Section 12A of the IBC, an admitted insolvency application can be withdrawn with the approval of:",["51% of the committee of creditors by voting share","66% of the committee of creditors","90% of the committee of creditors by voting share","The NCLT alone","All creditors unanimously"],""],["S7","Under Section 28 of the Contract Act, as amended, a bank guarantee may limit the period for making a claim to not less than:",["30 days","6 months","One year from the specified event","Three years","Two years from the date of the guarantee"],""],["S7","Banks maintain the Statutory Liquidity Ratio (SLR) under:",["Section 42 of the RBI Act","Section 24 of the Banking Regulation Act","Section 17 of the RBI Act","Section 35A of the Banking Regulation Act","Section 42 of the BR Act"],""],["S7","Under Section 45 of the Banking Regulation Act, RBI may apply to the Central Government for an order of moratorium on a bank for a period of up to:",["3 years","1 month","1 year","6 months","3 months"],""],["S8","Under ECLGS 5.0, approved in 2026 to help businesses affected by the West Asia conflict, eligible MSMEs can get additional credit of up to:",["10% of outstanding loans, up to ₹50 crore","20% of peak Q4 FY26 WC, up to ₹100 crore","20% of annual turnover, with no cap","30% of term loans, up to ₹200 crore","100% of working capital, up to ₹25 crore"],""],["S8","SBI is not governed by the 2% CSR rule of the Companies Act, 2013. Under RBI's directions of 28 November 2025, its CSR/donations in a year may aggregate up to:",["2% of average net profit of the last three years","1% of the published profit of the previous year","0.5% of net profit","5% of net owned funds","1% of average profit of the last three years"],""],["S8","From the reporting fortnight beginning 1 December 2026, the minimum CRR a scheduled bank must keep on any single day is:",["99% of the required CRR","95% of the required CRR","90% of the required CRR","100% of the required CRR","85% of the required CRR"],""],["S8","In the December 2026 policy, RBI projected real GDP growth and CPI inflation for 2026-27 at:",["7.5% and 5.3%","7.1% and 5.2%","7.9% and 6.1%","7.5% and 6.3%","7.2% and 5.8%"],""],["S8","When RBI sells US dollars in the foreign exchange market to support the rupee, the immediate effect on rupee liquidity in the banking system is that it:",["Rises, as the dollars sold are added to bank reserves with RBI","Falls, as banks pay rupees to RBI for the dollars","Stays the same, as only reserves change","Rises, because the rupee gets stronger","Falls only if RBI also raises the repo rate"],""],["S8","An increase in the Cash Reserve Ratio (CRR) by RBI is expected to:",["Add to banks' lendable resources and push loan rates down","Lower the money multiplier and absorb liquidity","Lower the interest rates on deposits","Raise the money multiplier","Change only the SLR holdings of banks"],""],["S8","Under the RBI Act, RBI is held to have FAILED to meet the inflation target when average CPI inflation is above the upper tolerance level (or below the lower level) for:",["Any two consecutive months","Any three consecutive quarters","Any two consecutive quarters","A full financial year","Six consecutive months"],""],["S8","The International Monetary Fund (IMF) has its headquarters in:",["New York","Washington, D.C.","Geneva, Switzerland","Paris","London"],""],["S8","RBI publishes the minutes of each Monetary Policy Committee meeting on the:",["Day of the meeting","7th day after the meeting","14th day after the meeting","30th day after the meeting","Next MPC meeting"],""],["S9","Under RBI's directions on lending to the MSME sector, credit decisions on MSE loan applications up to ₹25 lakh should be taken within:",["7 working days","14 working days","4 weeks","8 to 9 weeks","30 working days"],""],["S9","Under Rule 9 of the Security Interest (Enforcement) Rules, the successful bidder in a SARFAESI sale must deposit ____ of the sale price at once and the balance within ____.",["10%; 30 days (up to 6 months if agreed)","25%; 15 days (up to 3 months if agreed)","50%; 7 days (no extension)","25%; 90 days (no extension)","100% at once (no balance allowed)"],""],["S9","For a cash credit or overdraft account, RBI's early-stress norms classify it as SMA-1 when the outstanding balance remains continuously above the limit or drawing power for:",["1 to 30 days","31 to 60 days","61 to 90 days","More than 90 days","Any single day"],""],["S9","A cash-credit borrower has not submitted stock statements for three months. As the credit officer you should:",["Continue drawings as usual until the renewal date","Limit drawings to last DP; penal charges; inspect","Increase the limit, as stocks have probably grown","Close the account at once and recall the dues","Ignore it while interest is being serviced"],""],["S9","After a compromise settlement with a non-farm borrower, the minimum cooling period before the bank can take fresh exposure to that borrower is:",["18 months","3 months","6 months","12 months","24 months"],""],["S9","A working-capital limit was due for renewal on 31 March. It has still not been reviewed or renewed. It becomes an NPA if the review is not done within ____ of the due date.",["30 days","90 days","180 days","1 year","It never becomes NPA if regular"],""],["S10","Under SBI's Code of Ethics 3.0, an officer and an award staff member respectively may not accept a gift (other than from near relatives) without sanction of the competent authority if its value exceeds:",["₹1,000 and ₹500","₹1,500 and ₹500","₹5,000 and ₹1,500","₹2,500 and ₹1,000","₹1,500 and ₹750"],""],["S10","For statistical/reporting purposes, a bank may close a reported fraud case of up to ____, after staff accountability is examined, if the investigation or trial has been pending for more than ____ from the date of the FIR.",["₹25 lakh; 2 years","₹1 crore; 3 years","₹5 crore; 5 years","₹50 lakh; 1 year","₹1 crore; 5 years"],""]],"ids":["S1-0212","S1-0330","S1-0366","S1-0029","S1-0233","S1-0507","S2-0259","S2-0339","S2-0004","S3-0366","S3-0623","S3-0356","S4-0003","S4-0283","S4-0390","S4-0232","S4-0297","S4-0304","S5-0297","S5-0676","S5-0678","S5-0025","S5-0677","S5-0201","S5-0245","S6-0326","S6-0329","S6-0264","S7-0244","S7-0245","S7-0300","S7-0024","S7-0478","S8-0294","S8-0323","S8-0647","S8-0651","S8-0662","S8-0663","S8-0674","S8-0680","S8-0678","S9-0201","S9-0382","S9-0384","S9-0436","S9-0011","S9-0349","S10-0244","S10-0632"]};
+const $ = s => document.querySelector(s), M = $('#m'), L = 'ABCDEFGH';
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const KEEP = 'unnati.testroom';
+let T = null, S = null, h = 0;
+
+// A table in a question (data interpretation) is shown with its cells only: every other tag and attribute is dropped.
+function safeTable(html) {
+  if (!html) return '';
+  const doc = new DOMParser().parseFromString('<div>' + html + '</div>', 'text/html'), OK = ['TABLE', 'THEAD', 'TBODY', 'TFOOT', 'TR', 'TH', 'TD', 'CAPTION', 'B', 'STRONG', 'SMALL', 'BR', 'P', 'DIV', 'SPAN'];
+  const clean = n => { [...n.childNodes].forEach(c => { if (c.nodeType === 3) return; if (c.nodeType !== 1 || !OK.includes(c.tagName)) { c.replaceWith(document.createTextNode(c.textContent || '')); return; } [...c.attributes].forEach(a => { if (!['colspan', 'rowspan'].includes(a.name)) c.removeAttribute(a.name); }); clean(c); }); };
+  const root = doc.body.firstChild; clean(root); return '<div class="tbl">' + root.innerHTML + '</div>';
+}
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const mmss = ms => { const t = Math.max(0, Math.round(ms / 1e3)); return String(Math.floor(t / 60)).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0'); };
+
+async function unpack(raw) {
+  const s = String(raw || '');
+  const a = s.indexOf('UNNATI DESKTOP TEST v1');
+  if (a < 0) throw new Error(/RESULT/.test(s) ? 'This is a result. Paste it in the Unnati Promotion Prep app (Mock > Desktop Exam Hall), not here.' : 'This is not an Unnati Promotion Prep test. In the app, open Mock > Desktop Exam Hall, make a test and send it to yourself. Copy the whole message, from "UNNATI DESKTOP TEST v1" to "END".');
+  const body = s.slice(a + 22), e = body.search(/\n\s*END\s*(\n|$)/);
+  if (e < 0) throw new Error('The end of the test is missing. Copy the whole message, down to the line "END".');
+  const b64 = body.slice(0, e).replace(/\s+/g, ''), kind = b64[0];
+  let bytes; try { const bin = atob(b64.slice(1)); bytes = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i); } catch (x) { throw new Error('Part of the test is damaged. Copy the whole message again.'); }
+  let text;
+  if (kind === 'Z') {
+    if (typeof DecompressionStream !== 'function') throw new Error('This browser is too old to open the test. Use a current Chrome, Edge or Firefox.');
+    text = await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text();
+  } else if (kind === 'J') text = new TextDecoder().decode(bytes);
+  else throw new Error('Part of the test is damaged. Copy the whole message again.');
+  const t = JSON.parse(text);
+  if (t.v !== 1 || !Array.isArray(t.q) || !t.q.length) throw new Error('This test is from a newer app. Update this page (reload it) and paste again.');
+  return t;
+}
+
+function save() { try { localStorage.setItem(KEEP, JSON.stringify({ T, S })); } catch (e) { } }
+function startState(t) { return { ord: t.q.map(q => shuffle(q[2].map((_, k) => k))), ans: t.q.map(() => -1), rev: t.q.map(() => false), seen: t.q.map(() => false), tq: t.q.map(() => 0), i: 0, used: 0, done: false }; }
+
+function home(msg) {
+  stop(); $('#bar').style.display = 'none'; document.body.classList.remove('hall');
+  let old = null; try { old = JSON.parse(localStorage.getItem(KEEP) || 'null'); } catch (e) { }
+  M.innerHTML = `${old && old.T && old.S && !old.S.done ? `<div class="card"><h2>Carry on where you stopped?</h2><p class="note">${esc(old.T.t)}: ${old.S.ans.filter(a => a >= 0).length} of ${old.T.q.length} answered, ${mmss(old.T.m * 60e3 - old.S.used)} left on the clock.</p><div class="row"><button id="resume">Carry on</button><button class="ghost" id="drop">Start afresh</button></div></div>` : ''}
+    ${old && old.S && old.S.done ? `<div class="card done"><h2>Your last result is still here</h2><p class="note">${esc(old.T.t)}. If you have not pasted it in the app yet, open it again.</p><button id="again">Show my last result</button></div>` : ''}
+    <div class="card"><h2>1. Paste the test from the app</h2>
+      <ol class="steps"><li>In the Unnati Promotion Prep app: <b>Mock</b> &gt; <b>Desktop Exam Hall</b>. Choose a test and press <b>Make the test</b>, then <b>Send to myself</b> (WhatsApp or e-mail).</li>
+      <li>Open that message on this computer (WhatsApp Web, or your e-mail), copy the whole message and paste it below.</li></ol>
+      <textarea id="in" placeholder="UNNATI DESKTOP TEST v1 ..." spellcheck="false" aria-label="Paste the test here"></textarea>
+      <p class="err" id="msg" role="status">${esc(msg || '')}</p>
+      <button id="open">Open the test</button></div>
+    <div class="card"><h2>No test yet? Try the free sample</h2>
+      <p class="note">${SAMPLE.q.length} questions, ${SAMPLE.m} minutes: the Must-do 50 for Scale II &rarr; III, the questions most worth knowing cold before the paper. Free in the app too, so the app scores this one for everyone.</p>
+      <button class="ghost" id="sample">Take the free sample</button></div>
+    <div class="card"><h2>Why practise here</h2><p class="note">The promotion paper is taken on a computer with a mouse: a question palette, Mark for Review, a clock in the corner and no paper to scribble on. Practising the same way removes surprises on the day. Your score, the right answers and the explanations open in the app, which keeps your progress.</p></div>`;
+  $('#open').onclick = async () => { try { begin(await unpack($('#in').value)); } catch (e) { $('#msg').textContent = e.message || 'Could not open this test.'; } };
+  $('#sample').onclick = () => begin(SAMPLE);
+  if ($('#resume')) { $('#resume').onclick = () => { T = old.T; S = old.S; exam(); }; $('#drop').onclick = () => { localStorage.removeItem(KEEP); home(); }; }
+  if ($('#again')) $('#again').onclick = () => { T = old.T; S = old.S; result(); };
+}
+
+const insList = t => `<ol class="steps"><li>Time allowed: <b>${t.m} minutes</b>. The clock runs at the top and the test submits by itself when time is up. You are warned at 5 minutes and at 1 minute.</li>
+    <li>There is <b>no negative marking</b>. Answer every question; a blank scores the same as a wrong answer.</li>
+    <li>Move between sections with the section tabs, and between questions with the question palette.</li>
+    <li><b>Save &amp; Next</b> keeps your answer; <b>Mark for Review &amp; Next</b> flags the question to look at again (a marked question that has an answer is still evaluated); <b>Clear Response</b> removes your answer.</li>
+    <li><b>Question Paper</b> shows every question at once (read only); <b>Instructions</b> shows this page again. Neither stops the clock.</li>
+    <li>Before final submission you will see how many questions are answered, not answered, marked for review and not visited.</li>
+    <li>As in the exam centre: keep your phone away, use only a rough sheet and a pen, and do not refresh the page (if you do, the test carries on where it stopped).</li></ol>`;
+function overlay(html) {
+  const o = document.createElement('div'); o.className = 'ov'; o.innerHTML = `<div class="card">${html}<div class="row" style="margin-top:12px"><button id="ovClose">Back to the test</button></div></div>`;
+  document.body.appendChild(o); o.querySelector('#ovClose').onclick = () => o.remove(); o.onclick = e => { if (e.target === o) o.remove(); };
+}
+function fullScreen(on) { try { if (on && !document.fullscreenElement) document.documentElement.requestFullscreen(); else if (!on && document.fullscreenElement) document.exitFullscreen(); } catch (e) { } }
+function begin(t) {
+  T = t; S = startState(t); save();
+  const secs = [...new Set(t.q.map(q => q[0]))];
+  M.innerHTML = `<div class="card"><h2>${esc(t.t)}: instructions</h2>${t.app ? `<p class="note">${esc(t.app)}</p>` : ''}
+    <table><thead><tr><th>Section</th><th class="n">Questions</th></tr></thead><tbody>${secs.map(s => `<tr><td>${esc(s)} &middot; ${esc((t.s || {})[s] || '')}</td><td class="n">${t.q.filter(q => q[0] === s).length}</td></tr>`).join('')}
+    <tr><td><b>Total</b></td><td class="n"><b>${t.q.length}</b></td></tr></tbody></table>
+    ${insList(t)}
+    <label class="row"><input type="checkbox" id="fs" checked> Open the test in full screen, like the exam centre (press Esc to leave it)</label>
+    <label class="row" style="margin-top:6px"><input type="checkbox" id="agree"> I have read and understood the instructions.</label>
+    <div class="row" style="margin-top:12px"><button id="ready" disabled>I am ready to begin</button><button class="ghost" id="back">Back</button></div></div>`;
+  $('#agree').onchange = e => { $('#ready').disabled = !e.target.checked; };
+  $('#ready').onclick = () => { if ($('#fs').checked) fullScreen(true); exam(); }; $('#back').onclick = () => home();
+}
+
+const st = k => S.ans[k] >= 0 ? (S.rev[k] ? 'ansrev' : 'ans') : S.rev[k] ? 'rev' : S.seen[k] ? 'na' : 'nv';
+const NAMES = { ans: 'Answered', na: 'Not answered', rev: 'Marked for review', ansrev: 'Answered &amp; marked for review', nv: 'Not visited' };
+const legend = () => `<div class="legend">${Object.entries(NAMES).map(([k, n]) => `<span><i class="${k}"></i>${n}</span>`).join('')}</div>`;
+let tIn = 0, last = 0;
+function tick() {
+  const now = Date.now(); S.used += now - last; S.tq[S.i] += now - last; last = now;
+  const left = T.m * 60e3 - S.used; $('#clock').textContent = mmss(left); $('#clock').className = 'clock' + (left < 5 * 60e3 ? ' low' : '');
+  if (left <= 0) { finish(); return; }
+  for (const w of [5, 1]) if (left <= w * 60e3 && !(S.warned || []).includes(w)) { S.warned = (S.warned || []).concat(w); const b = document.createElement('div'); b.className = 'warn'; b.setAttribute('role', 'alert'); b.textContent = w + (w === 1 ? ' minute' : ' minutes') + ' left. Check your marked questions.'; document.body.appendChild(b); setTimeout(() => b.remove(), 6000); }
+  if (Math.random() < 0.2) save();
+}
+function stop() { clearInterval(h); h = 0; }
+function exam() {
+  $('#bar').style.display = 'block'; document.body.classList.add('hall'); $('#ttl').textContent = 'Unnati Promotion Prep · ' + T.t; last = Date.now(); stop(); h = setInterval(tick, 1000); tick(); show();
+  $('#subTop').onclick = summary;
+  $('#bIns').onclick = () => overlay(`<h2>Instructions</h2>${insList(T)}`);
+  $('#bQp').onclick = () => overlay(`<h2>Question Paper</h2><p class="note">Read only. To answer, go back to the test and open the question from the palette.</p>${T.q.map((q, k) => `<div class="qp"><b>Q ${k + 1}</b> <span class="note">${esc(q[0])}</span>${safeTable(q[3])}<p class="qt">${esc(q[1])}</p><ol type="A">${S.ord[k].map(o => `<li>${esc(q[2][o])}</li>`).join('')}</ol></div>`).join('')}`);
+  $('#bFs').onclick = () => fullScreen(!document.fullscreenElement);
+}
+function go(k) { S.i = Math.max(0, Math.min(T.q.length - 1, k)); save(); show(); }
+function show() {
+  const i = S.i, q = T.q[i], secs = [...new Set(T.q.map(x => x[0]))]; S.seen[i] = true;
+  const ks = T.q.map((x, k) => x[0] === q[0] ? k : -1).filter(k => k >= 0);
+  M.innerHTML = `<div class="tabs" role="tablist">${secs.map(s => { const sk = T.q.map((x, k) => x[0] === s ? k : -1).filter(k => k >= 0); return `<button role="tab" data-s="${esc(s)}" aria-selected="${s === q[0]}">${esc(s)}<small>${sk.filter(k => S.ans[k] >= 0).length}/${sk.length}</small></button>`; }).join('')}</div>
+    <div class="exam"><div class="card"><div class="qh"><span>Question ${i + 1} of ${T.q.length} &middot; ${esc(q[0])} ${esc((T.s || {})[q[0]] || '')}</span><span>Time on this question: <b id="tq">${mmss(S.tq[i])}</b></span></div>
+      ${safeTable(q[3])}<p class="qt">${esc(q[1])}</p>
+      <div class="opts" role="radiogroup">${S.ord[i].map((o, k) => `<button class="opt ${S.ans[i] === o ? 'sel' : ''}" data-o="${o}" role="radio" aria-checked="${S.ans[i] === o}"><span class="k">${L[k]}</span><span>${esc(q[2][o])}</span></button>`).join('')}</div>
+      <div class="acts"><button class="ghost" id="rv">Mark for Review &amp; Next</button><button class="ghost" id="clr" ${S.ans[i] < 0 ? 'disabled' : ''}>Clear Response</button><span class="sp"></span><button class="ghost" id="prev" ${i ? '' : 'disabled'}>Previous</button><button id="nx">Save &amp; Next</button></div>
+      <p class="keys">Keys: <kbd>A</kbd>&ndash;<kbd>E</kbd> choose, <kbd>Enter</kbd> Save &amp; Next, <kbd>M</kbd> mark for review, <kbd>&larr;</kbd> <kbd>&rarr;</kbd> previous / next. The exam itself is answered with the mouse.</p></div>
+    <div class="card"><div class="cand"><span class="ph" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z"/></svg></span><span><b>Candidate</b><small>Test code ${esc(T.id)}</small><small>${esc(T.app || 'Unnati Promotion Prep')}</small></span></div><b>${esc(q[0])} ${esc((T.s || {})[q[0]] || '')}</b><div class="pal">${ks.map(k => `<button class="pk ${st(k)} ${k === i ? 'cur' : ''}" data-k="${k}" aria-label="Question ${k + 1}: ${NAMES[st(k)].replace('&amp;', 'and')}">${k + 1}</button>`).join('')}</div>${legend()}
+      <button style="width:100%;margin-top:12px" id="sub">Submit test</button></div></div>`;
+  M.querySelector('.opts').onclick = e => { const b = e.target.closest('.opt'); if (!b) return; S.ans[i] = +b.dataset.o; save(); show(); };
+  $('#nx').onclick = () => go(i + 1 < T.q.length ? i + 1 : i);
+  $('#rv').onclick = () => { S.rev[i] = true; go(i + 1 < T.q.length ? i + 1 : i); };
+  $('#clr').onclick = () => { S.ans[i] = -1; S.rev[i] = false; save(); show(); };
+  $('#prev').onclick = () => go(i - 1);
+  M.querySelector('.tabs').onclick = e => { const b = e.target.closest('[data-s]'); if (b) go(T.q.findIndex(x => x[0] === b.dataset.s)); };
+  M.querySelector('.pal').onclick = e => { const b = e.target.closest('[data-k]'); if (b) go(+b.dataset.k); };
+  $('#sub').onclick = summary;
+}
+document.addEventListener('keydown', e => {
+  if (!h || !M.querySelector('.opts') || e.ctrlKey || e.altKey || e.metaKey || /INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
+  const k = e.key.toUpperCase(), n = L.indexOf(k);
+  if (n >= 0 && n < S.ord[S.i].length) { S.ans[S.i] = S.ord[S.i][n]; save(); show(); e.preventDefault(); }
+  else if (e.key === 'Enter') { $('#nx').click(); e.preventDefault(); }
+  else if (k === 'M') $('#rv').click();
+  else if (e.key === 'ArrowRight') $('#nx').click();
+  else if (e.key === 'ArrowLeft' && S.i) $('#prev').click();
+});
+function summary() {
+  const secs = [...new Set(T.q.map(x => x[0]))], cnt = ks => { const c = { ans: 0, na: 0, rev: 0, ansrev: 0, nv: 0 }; ks.forEach(k => c[st(k)]++); return c; };
+  const idx = s => T.q.map((x, k) => x[0] === s ? k : -1).filter(k => k >= 0), all = cnt(T.q.map((_, k) => k));
+  M.innerHTML = `<div class="card"><h2>Submit the test?</h2><p class="note">Check your attempt before you submit. You cannot change answers after this.</p>
+    <table><thead><tr><th>Section</th><th class="n">Answered</th><th class="n">Not answered</th><th class="n">Marked</th><th class="n">Not visited</th></tr></thead><tbody>
+    ${secs.map(s => { const c = cnt(idx(s)); return `<tr><td>${esc(s)}</td><td class="n">${c.ans + c.ansrev}</td><td class="n">${c.na}</td><td class="n">${c.rev + c.ansrev}</td><td class="n">${c.nv}</td></tr>`; }).join('')}
+    <tr><td><b>Total</b></td><td class="n"><b>${all.ans + all.ansrev}</b></td><td class="n"><b>${all.na}</b></td><td class="n"><b>${all.rev + all.ansrev}</b></td><td class="n"><b>${all.nv}</b></td></tr></tbody></table>
+    ${secs.map(s => `<p class="note" style="margin:10px 0 0">${esc(s)}</p><div class="pal">${idx(s).map(k => `<button class="pk ${st(k)}" data-k="${k}">${k + 1}</button>`).join('')}</div>`).join('')}${legend()}
+    <div class="row" style="margin-top:14px"><button class="ghost" id="back">Go back to the test</button><button id="final">Final submit</button></div></div>`;
+  $('#back').onclick = show;
+  M.querySelectorAll('.pal').forEach(p => p.onclick = e => { const b = e.target.closest('[data-k]'); if (b) go(+b.dataset.k); });
+  $('#final').onclick = finish;
+}
+function finish() { if (!S || S.done) return; stop(); S.done = true; save(); document.querySelectorAll('.ov').forEach(o => o.remove()); fullScreen(false); result(); }
+function resultText() {
+  return ['UNNATI DESKTOP TEST RESULT v1', 'test: ' + T.id, 'answers: ' + S.ans.join(','), 'marked: ' + S.rev.map((r, k) => r ? k : -1).filter(k => k >= 0).join(','),
+    'seconds: ' + S.tq.map(t => Math.round(t / 1e3)).join(','), 'ms: ' + Math.round(S.used), ...(T.ids ? ['ids: ' + T.ids.join(',')] : []), 'END'].join('\n');
+}
+function result() {
+  $('#bar').style.display = 'none'; document.body.classList.remove('hall');
+  const txt = resultText(), n = S.ans.filter(a => a >= 0).length;
+  M.innerHTML = `<div class="card done"><h2>Test submitted</h2><p>${n} of ${T.q.length} answered in ${mmss(S.used)}. Your score, the right answers and the explanations are in the app.</p>
+    <ol class="steps"><li>Press <b>Copy result</b> and send it to yourself (WhatsApp Web, or e-mail).</li>
+    <li>On your phone, copy that message. In the Unnati Promotion Prep app open <b>Mock</b> &gt; <b>Desktop Exam Hall</b>, paste it under step 3 and press <b>Show my score</b>.</li></ol>
+    <textarea class="out" id="out" readonly spellcheck="false">${esc(txt)}</textarea>
+    <div class="row" style="margin-top:8px"><button id="copy">Copy result</button><a href="https://web.whatsapp.com/send?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener">Open in WhatsApp Web</a><span class="note" id="cmsg" role="status"></span></div>
+    <p class="note">The result carries your answers only. A test made in the app is scored once, on the phone that made it.</p>
+    <button class="ghost" id="new">Take another test</button></div>`;
+  $('#copy').onclick = () => { const t = $('#out'); t.select(); (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(() => { $('#cmsg').textContent = 'Copied.'; }, () => { document.execCommand('copy'); $('#cmsg').textContent = 'Copied.'; }); };
+  $('#new').onclick = () => { localStorage.removeItem(KEEP); home(); };
+}
+window.addEventListener('beforeunload', () => { if (S && !S.done) save(); });
+home();
+</script>
+</body></html>
