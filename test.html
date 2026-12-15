@@ -72,21 +72,23 @@ const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { c
 const mmss = ms => { const t = Math.max(0, Math.round(ms / 1e3)); return String(Math.floor(t / 60)).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0'); };
 
 async function unpack(raw) {
-  const s = String(raw || '');
+  let s = String(raw || '');
+  // 15 Dec 2026 (a user report): only the link was copied, not the block under it. The link carries the whole test after '#t=', so read it.
+  if (s.indexOf('UNNATI DESKTOP TEST v1') < 0) { const m = s.match(/#t=([A-Za-z0-9_\-][A-Za-z0-9_\-\s]*)/); if (m) s = 'UNNATI DESKTOP TEST v1\n' + m[1].replace(/\s+/g, '') + '\nEND'; }
   const a = s.indexOf('UNNATI DESKTOP TEST v1');
-  if (a < 0) throw new Error(/RESULT/.test(s) ? 'This is a result. Paste it in the Unnati Promotion Prep app (Mock > Desktop Exam Hall), not here.' : 'This is not an Unnati Promotion Prep test. In the app, open Mock > Desktop Exam Hall, make a test and send it to yourself. Copy the whole message, from "UNNATI DESKTOP TEST v1" to "END".');
+  if (a < 0) throw new Error(/RESULT/.test(s) ? 'This is a result. Paste it in the Unnati Promotion Prep app (Mock > Desktop Exam Hall), not here.' : 'This is not an Unnati Promotion Prep test. In the app, open Mock > Desktop Exam Hall, make a test and send it to yourself. Then paste its link here (the line starting https://unnatiprep.in/test.html#t=), or the whole message.');
   const body = s.slice(a + 22), e = body.search(/\n\s*END\s*(\n|$)/);
   if (e < 0) throw new Error('The end of the test is missing. Copy the whole message, down to the line "END".');
   let b64 = body.slice(0, e).replace(/\s+/g, '').replace(/-/g, '+').replace(/_/g, '/'); while ((b64.length - 1) % 4) b64 += '=';   // a link carries URL-safe base64
   const kind = b64[0];
-  let bytes; try { const bin = atob(b64.slice(1)); bytes = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i); } catch (x) { throw new Error('Part of the test is damaged. Copy the whole message again.'); }
+  let bytes; try { const bin = atob(b64.slice(1)); bytes = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i); } catch (x) { throw new Error('Part of the test is missing or damaged. Copy the whole message again, from the link down to the line "END".'); }
   let text;
   if (kind === 'Z') {
     if (typeof DecompressionStream !== 'function') throw new Error('This browser is too old to open the test. Use a current Chrome, Edge or Firefox.');
-    text = await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text();
+    try { text = await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text(); } catch (x) { throw new Error('Part of the test is missing or damaged. Copy the whole message again, from the link down to the line "END".'); }
   } else if (kind === 'J') text = new TextDecoder().decode(bytes);
-  else throw new Error('Part of the test is damaged. Copy the whole message again.');
-  const t = JSON.parse(text);
+  else throw new Error('Part of the test is missing or damaged. Copy the whole message again, from the link down to the line "END".');
+  let t; try { t = JSON.parse(text); } catch (x) { throw new Error('Part of the test is missing or damaged. Copy the whole message again, from the link down to the line "END".'); }
   if (t.v !== 1 || !Array.isArray(t.q) || !t.q.length) throw new Error('This test is from a newer app. Update this page (reload it) and paste again.');
   return t;
 }
