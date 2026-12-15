@@ -103,8 +103,8 @@ function home(msg) {
     ${old && old.S && old.S.done ? `<div class="card done"><h2>Your last result is still here</h2><p class="note">${esc(old.T.t)}. If you have not pasted it in the app yet, open it again.</p><button id="again">Show my last result</button></div>` : ''}
     <div class="card"><h2>1. Paste the test from the app</h2>
       <ol class="steps"><li>In the Unnati Promotion Prep app: <b>Mock</b> &gt; <b>Desktop Exam Hall</b>. Choose a test and press <b>Make the test</b>, then <b>Send to myself</b> (WhatsApp or e-mail).</li>
-      <li>Open that message on this computer (WhatsApp Web, or your e-mail) and <b>click the link</b> at its top: the test opens here by itself. If the link does not open, copy the whole message and paste it below.</li></ol>
-      <textarea id="in" placeholder="UNNATI DESKTOP TEST v1 ..." spellcheck="false" aria-label="Paste the test here"></textarea>
+      <li>Open that message on this computer (WhatsApp Web, or your e-mail) and <b>click the link</b> at its top: the test opens here by itself. If the link does not open, copy <b>the link</b> (or the whole message) and paste it below.</li></ol>
+      <textarea id="in" placeholder="Paste the link here: https://unnatiprep.in/test.html#t=...&#10;(or the whole message)" spellcheck="false" aria-label="Paste the test here"></textarea>
       <p class="err" id="msg" role="status">${esc(msg || '')}</p>
       <button id="open">Open the test</button></div>
     <div class="card"><h2>No test yet? Try the free sample</h2>
